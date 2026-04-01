@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;600&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet" />
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        caveat: ["Caveat", "cursive"],
+                        breeserif: ["Bree Serif", "serif"],
+                        roboto: ["Roboto", "sans-serif"],
+                    },
+                },
+            },
+        };
+    </script>
+</head>
+
+<body>
+    <div>
+        <div class="flex flex-col bg-blue-500 justify-center items-center text-white">
+            <h1 class="text-3xl py-4">Event Countdown Timer</h1>
+            <p class="text-lg">Stay updated on your important events!</p>
+            <button id="darkBtn" class="bg-black text-white py-2 px-5 rounded my-4" type="button" onclick="changeToDarkMode()">Dark Mode</button>
+        </div>
+        <div class="bg-gray-200 pb-10" id="darkmode">
+            <h1 class="text-blue-600 text-3xl font-bold pt-5 pl-8 pb-5">Manage Your Events</h1>
+
+            <div class="bg-white w-[90%] rounded p-6 mx-auto">
+                <form class="flex flex-col gap-5" id="form">
+
+                    <label class="font-bold text-black text-[18px]">Event Name:</label>
+                    <input id="name" class="w-full py-3 px-2 border-2  border-gray-200 rounded mb-4" type="text" placeholder="Enter event name" required />
+
+                    <label class="font-bold text-black text-[18px]">Target Date:</label>
+                    <input id="date" class="w-full py-3 px-2 border-2  border-gray-200 rounded" type="datetime-local" required />
+
+                    <label class="font-bold text-black text-[18px]">Timezone:</label>
+                    <select id="time-zone" class="w-full py-3 px-2 border-2  border-gray-200 rounded">
+                        <option>America/New_York</option>
+                        <option>Europe/London</option>
+                        <option>Asia/Tokyo</option>
+                    </select>
+
+                    <label class="font-bold text-black text-[18px]">Background Color:</label>
+                    <input id="color" class="w-full py-3 px-2 border-2  border-gray-200 rounded" type="color" required />
+
+                    <label class="font-bold text-black text-[18px]">Background Image URL (Optional):</label>
+                    <input id="imageUrl" class="w-full py-3 px-2 border-2  border-gray-200 rounded" type="url" placeholder="Enter image URL" />
+
+                    <div>
+                        <button class="bg-blue-500 text-white px-4 py-2 rounded">Add Event</button>
+                        <button class="bg-gray-500 text-white px-4 py-2 rounded" type="reset">Clear</button>
+                    </div>
+                </form>
+            </div>
+            <h1 class="text-blue-600 text-3xl font-bold pt-5 pl-8 pb-5">Upcoming Events</h1>
+            <div id="upcomingContainer" class="flex flex-wrap justify-center gap-4">
+
+            </div>
+            <div class="flex flex-col justify-center text-white items-center bg-black py-4">
+                <p>© 2024 Event Countdown Timer. All rights reserved.</p>
+                <p>Privacy Policy | Terms of Service</p>
+            </div>
+        </div>
+    </div>
+    <script src="/index.js"></script>
+</body>
+
+</html>
